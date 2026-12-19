@@ -937,6 +937,15 @@ fetchAnime();
 renderWatchlist();
 
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Novo Anime Hub is ready!"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+  </script>
 
 </body>
 </html>
