@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>NOVO ANIME HUB | NOVO ANIME HUB</title>
+
+<style>
+:root {
+  --bg: #090711;
+  --panel: #171326;
+  --purple: #905bea;
+  --light: #c2a2ff;
+  --text: #ffffff;
+  --muted: #aaa2b9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 5%;
+  background: rgba(9,7,17,.96);
+  border-bottom: 1px solid #282038;
+}
+
+.logo {
+  color: var(--light);
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+}
+
+nav a {
+  color: #ddd;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--light);
+}
+
+.hero {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 30%, #512c86, transparent 45%),
+    linear-gradient(120deg,#24133e,#0b0914 75%);
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .4;
+  display: none;
+  mask-image: linear-gradient(to right,black,transparent 95%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(9,7,17,.95),
+    rgba(9,7,17,.35),
+    rgba(9,7,17,.75)
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 55px 7%;
+  max-width: 650px;
+}
+
+.hero-label {
+  color: var(--light);
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(35px,6vw,58px);
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: var(--light);
+}
+
+.hero p {
+  color: #d0c8dc;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 19px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.primary-btn {
+  background: var(--purple);
+  color: white;
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,.15);
+  color: white;
+  border: 1px solid #ffffff30;
+}
+
+.search-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px 20px 5px;
+}
+
+.search-box {
+  display: flex;
+  gap: 9px;
+  max-width: 600px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 7px;
+  border: 1px solid #382b50;
+  background: #171326;
+  color: white;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--purple);
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.section-title {
+  font-size: 20px;
+  border-left: 4px solid var(--purple);
+  padding-left: 12px;
+}
+
+.section-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#status {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.anime-row {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 5px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #7545bd #171326;
+}
+
+.anime-row::-webkit-scrollbar {
+  height: 5px;
+}
+
+.anime-row::-webkit-scrollbar-thumb {
+  background: #7545bd;
+  border-radius: 10px;
+}
+
+.card {
+  flex: 0 0 155px;
+  background: var(--panel);
+  border-radius: 9px;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: .25s;
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  transform: scale(1.04);
+  border-color: #7750b8;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background: #241c34;
+}
+
+.card-info {
+  padding: 11px;
+}
+
+.card h3 {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.rating {
+  color: #f3c76c;
+  font-size: 12px;
+}
+
+#loadMore {
+  display: block;
+  margin: 25px auto;
+  background: #7041bd;
+  color: white;
+}
+
+.watchlist-section {
+  border-top: 1px solid #30233f;
+  padding-top: 30px;
+}
+
+#watchlistEmpty {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0,0,0,.9);
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.modal-content {
+  max-width: 650px;
+  margin: 25px auto;
+  background: #171326;
+  border: 1px solid #493365;
+  border-radius: 12px;
+  padding: 22px;
+  overflow: hidden;
+}
+
+.close {
+  float: right;
+  font-size: 27px;
+  cursor: pointer;
+  color: white;
+}
+
+.modal-content img {
+  width: 125px;
+  border-radius: 8px;
+  float: left;
+  margin: 0 17px 15px 0;
+}
+
+.modal-content h2 {
+  color: var(--light);
+  margin-bottom: 13px;
+}
+
+.modal-content h3 {
+  margin: 20px 0 10px;
+}
+
+.modal-content p {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.modal-content a {
+  color: var(--light);
+}
+
+#watchlistButton {
+  margin: 5px 0 12px;
+  background: #7041bd;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #100d19;
+  border-top: 1px solid #30233f;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--light);
+  letter-spacing: 3px;
+  font-size: 17px;
+}
+
+@media(max-width:500px) {
+  header {
+    padding: 15px 12px;
+  }
+
+  .logo {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    gap: 11px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  .hero-content {
+    padding: 40px 20px;
+  }
+
+  .card {
+    flex-basis: 140px;
+  }
+
+  .card img {
+    height: 200px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NOVO ANIME <span> VERSE</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#anime">Explore</a>
+    <a href="#watchlistSection">My List</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <img id="heroImage" class="hero-image" src="" alt="">
+
+  <div class="hero-content">
+    <div class="hero-label">✦ ANIMEVERSE ORIGINAL EXPERIENCE</div>
+
+    <h1>Enter Another <span>World.</span></h1>
+
+    <p id="heroDescription">
+      Discover incredible stories, legendary characters
+      and your next favourite anime.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="primary-btn" id="discoverButton">
+        ▶ Discover Anime
+      </button>
+
+      <button class="secondary-btn"
+        onclick="document.getElementById('anime').scrollIntoView()">
+        Explore Library
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="search-box">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search anime titles..."
+    >
+    <button class="primary-btn" onclick="searchAnime()">
+      Search
+    </button>
+  </div>
+</section>
+
+<main id="anime">
+
+  <section class="section">
+    <div class="section-heading">
+      <h2 class="section-title" id="sectionTitle">
+        Trending Anime
+      </h2>
+      <span class="section-subtitle">DISCOVER</span>
+    </div>
+
+    <div id="status">Loading anime universe...</div>
+
+    <div class="anime-row" id="animeGrid"></div>
+
+    <button id="loadMore" onclick="loadMore()" hidden>
+      Load More
+    </button>
+  </section>
+
+  <section class="section watchlist-section"
+    id="watchlistSection">
+
+    <div class="section-heading">
+      <h2 class="section-title">My Watchlist</h2>
+      <span class="section-subtitle">YOUR COLLECTION</span>
+    </div>
+
+    <p id="watchlistEmpty">
+      You haven't saved any anime yet.
+    </p>
+
+    <div class="anime-row" id="watchlistGrid"></div>
+
+  </section>
+
+</main>
+
+<div class="modal" id="animeModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div id="modalDetails"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>NOVO ANIME VERSE</strong>
+  <p>Enter Another World.</p>
+  <p>NOVO ANIME HUB information powered by AniList API.</p>
+  <p>© 2026 NOVOCAIN PRIME@TECH</p>
+</footer>
+
+<script>
+
+const API = "https://graphql.anilist.co";
+
+let currentPage = 1;
+let currentSearch = "";
+let loading = false;
+let savedAnime = [];
+
+try {
+  savedAnime = JSON.parse(
+    localStorage.getItem("animeverseWatchlist") || "[]"
+  );
+
+  if (!Array.isArray(savedAnime)) savedAnime = [];
+} catch {
+  savedAnime = [];
+}
+
+const animeCache = {};
+
+const query = `
+query ($page: Int, $search: String) {
+  Page(page: $page, perPage: 18) {
+    pageInfo {
+      hasNextPage
+    }
+    media(
+      type: ANIME,
+      search: $search,
+      isAdult: false,
+      sort: TRENDING_DESC
+    ) {
+      id
+      title {
+        romaji
+        english
+      }
+      coverImage {
+        large
+      }
+      description(asHtml: false)
+      episodes
+      averageScore
+      seasonYear
+      genres
+      siteUrl
+            streamingEpisodes {
+        title
+        thumbnail
+        url
+        site
+      }
+      externalLinks {
+        site
+        url
+        type
+      }
+    }
+  }
+}
+`;
+
+function getTitle(anime) {
+  return anime.title?.english ||
+         anime.title?.romaji ||
+         "Unknown title";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function fetchAnime(append = false) {
+  if (loading) return;
+
+  loading = true;
+
+  const status = document.getElementById("status");
+  const button = document.getElementById("loadMore");
+
+  status.textContent = "Exploring anime...";
+  button.hidden = true;
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        query: query,
+        variables: {
+          page: currentPage,
+          search: currentSearch || null
+        }
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("API request failed");
+    }
+
+    const result = await response.json();
+
+    if (result.errors) {
+      throw new Error(result.errors[0].message);
+    }
+
+    const data = result.data.Page;
+
+    if (!append) {
+      document.getElementById("animeGrid").innerHTML = "";
+    }
+
+    displayAnime(data.media);
+
+    status.textContent = data.media.length
+      ? "Explore your next favourite anime."
+      : "No anime found. Try another title.";
+
+    button.hidden = !data.pageInfo.hasNextPage;
+
+    if (!append && !currentSearch && data.media.length) {
+      showFeatured(data.media[0]);
+    }
+
+  } catch (error) {
+    status.textContent =
+      "Could not load anime. Check your internet and try again.";
+
+    console.error(error);
+
+  } finally {
+    loading = false;
+  }
+}
+
+function displayAnime(animeList) {
+  const grid = document.getElementById("animeGrid");
+
+  animeList.forEach(anime => {
+    animeCache[anime.id] = anime;
+
+    const title = getTitle(anime);
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img
+        src="${escapeHTML(anime.coverImage?.large || "")}"
+        alt="${escapeHTML(title)}"
+        loading="lazy"
+      >
+
+      <div class="card-info">
+        <h3>${escapeHTML(title)}</h3>
+
+        <div class="rating">
+          ★ ${anime.averageScore
+            ? (anime.averageScore / 10).toFixed(1)
+            : "N/A"}
+        </div>
+
+        <p>${anime.episodes ?? "Unknown"} episodes</p>
+      </div>
+    `;
+
+    card.addEventListener("click", () => showDetails(anime));
+
+    grid.appendChild(card);
+  });
+}
+
+function showFeatured(anime) {
+  const image = document.getElementById("heroImage");
+
+  image.src = anime.coverImage?.large || "";
+  image.style.display = anime.coverImage?.large ? "block" : "none";
+
+  document.getElementById("heroDescription").textContent =
+    anime.description
+      ? anime.description.replace(/<[^>]*>/g, " ").slice(0,160) + "..."
+      : "Discover this anime and explore its story.";
+
+  document.getElementById("discoverButton").onclick = () => {
+    showDetails(anime);
+  };
+}
+
+function toggleWatchlist(id) {
+  const anime = animeCache[id];
+
+  if (!anime) return;
+
+  const exists = savedAnime.some(item => item.id === id);
+
+  if (exists) {
+    savedAnime = savedAnime.filter(item => item.id !== id);
+  } else {
+    savedAnime.push(anime);
+  }
+
+  localStorage.setItem(
+    "animeverseWatchlist",
+    JSON.stringify(savedAnime)
+  );
+
+  renderWatchlist();
+
+  const button = document.getElementById("watchlistButton");
+
+  if (button) {
+    button.textContent = exists
+      ? "♡ Add to Watchlist"
+      : "♥ Remove from Watchlist";
+  }
+}
+
+function renderWatchlist() {
+  const grid = document.getElementById("watchlistGrid");
+  const empty = document.getElementById("watchlistEmpty");
+
+  grid.innerHTML = "";
+
+  empty.style.display = savedAnime.length ? "none" : "block";
+
+  savedAnime.forEach(anime => {
+    animeCache[anime.id] = anime;
+
+    const title = getTitle(anime);
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img
+        src="${escapeHTML(anime.coverImage?.large || "")}"
+        alt="${escapeHTML(title)}"
+        loading="lazy"
+      >
+
+      <div class="card-info">
+        <h3>${escapeHTML(title)}</h3>
+        <p>♥ Saved anime</p>
+      </div>
+    `;
+
+    card.addEventListener("click", () => showDetails(anime));
+
+    grid.appendChild(card);
+  });
+}
+
+function searchAnime() {
+  const value = document
+    .getElementById("searchInput")
+    .value.trim();
+
+  currentSearch = value;
+  currentPage = 1;
+
+  document.getElementById("sectionTitle").textContent =
+    value ? "Search Results: " + value : "Trending Anime";
+
+  fetchAnime();
+}
+
+document.getElementById("searchInput")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") searchAnime();
+  });
+
+function loadMore() {
+  if (loading) return;
+
+  currentPage++;
+  fetchAnime(true);
+}
+
+function showDetails(anime) {
+  animeCache[anime.id] = anime;
+
+  const title = getTitle(anime);
+
+  const description = anime.description
+    ? anime.description.replace(/<[^>]*>/g, " ")
+    : "No description available.";
+
+  const episodeLinks = (anime.streamingEpisodes || [])
+    .filter(item =>
+      item.url &&
+      item.url.startsWith("https://")
+    );
+
+  const platformLinks = (anime.externalLinks || [])
+    .filter(item =>
+      item.type === "STREAMING" &&
+      item.url &&
+      item.url.startsWith("https://")
+    );
+
+  const usedUrls = new Set();
+
+  const allLinks = [
+    ...episodeLinks.map(item => ({
+      name: item.site || "Episode link",
+      url: item.url,
+      label: item.title || "Watch episode"
+    })),
+    ...platformLinks.map(item => ({
+      name: item.site || "Streaming platform",
+      url: item.url,
+      label: "Visit platform"
+    }))
+  ].filter(item => {
+    if (usedUrls.has(item.url)) return false;
+    usedUrls.add(item.url);
+    return true;
+  });
+
+  const viewingLinks = allLinks.length
+    ? allLinks.map(item => `
+        <p>
+          <a href="${escapeHTML(item.url)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            ${escapeHTML(item.name)} — ${escapeHTML(item.label)}
+          </a>
+        </p>
+      `).join("")
+    : "<p>No official streaming links listed for this anime.</p>";
+
+  const details = document.getElementById("modalDetails");
+
+  details.innerHTML = `
+    <img
+      src="${escapeHTML(anime.coverImage?.large || "")}"
+      alt="${escapeHTML(title)}"
+    >
+
+    <h2>${escapeHTML(title)}</h2>
+
+    <button id="watchlistButton"
+      onclick="toggleWatchlist(${anime.id})">
+      ${savedAnime.some(item => item.id === anime.id)
+        ? "♥ Remove from Watchlist"
+        : "♡ Add to Watchlist"}
+    </button>
+
+    <p>Episodes: ${anime.episodes ?? "Unknown"}</p>
+
+    <p>Rating: ${
+      anime.averageScore
+        ? anime.averageScore / 10 + "/10"
+        : "Not rated"
+    }</p>
+
+    <p>Year: ${anime.seasonYear ?? "Unknown"}</p>
+
+    <p>Genres: ${escapeHTML((anime.genres || []).join(", "))}</p>
+
+    <p>${escapeHTML(description)}</p>
+
+    <h3>Where to Watch</h3>
+
+    ${viewingLinks}
+
+    <p>
+      <a href="${escapeHTML(anime.siteUrl)}"
+         target="_blank"
+         rel="noopener noreferrer">
+        More information on AniList
+      </a>
+    </p>
+  `;
+
+  document.getElementById("animeModal").style.display = "block";
+}
+
+function closeModal() {
+  document.getElementById("animeModal").style.display = "none";
+}
+
+document.getElementById("animeModal")
+  .addEventListener("click", event => {
+    if (event.target.id === "animeModal") closeModal();
+  });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+fetchAnime();
+renderWatchlist();
+
+</script>
+
+</body>
+</html>
